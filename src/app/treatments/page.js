@@ -92,22 +92,16 @@ export default function TreatmentsPage() {
           </nav>
 
           
-<div className="flex items-center gap-3">
+<div className="flex w-full flex-wrap items-center justify-center gap-3 sm:w-auto">
 
-  <Link
-    href="/contact"
-    className="rounded-full bg-[#102B46] px-5 py-3 text-xs font-semibold text-white transition hover:bg-[#397FB5]"
-  >
-    Get in Touch
-  </Link>
+  
   <Link
     href="/"
-    className="rounded-full border border-[#C8DCE9] bg-white px-4 py-3 text-xs font-semibold text-[#102B46] transition hover:bg-[#EAF7FF]"
+    className="inline-flex items-center justify-center whitespace-nowrap rounded-full border border-[#C8DCE9] bg-white px-4 py-3 text-xs font-semibold text-[#102B46] transition hover:bg-[#EAF7FF]"
   >
     ← Back to Home
   </Link>
 
-  
 </div>
 
         </div>
