@@ -147,13 +147,12 @@ export default function AboutPage() {
               lifestyle-related health conditions.
             </p>
 
-            <p className="mt-5 leading-8 text-[#526B80]">
-              Our approach emphasises understanding the possible
-              root causes of health concerns and exploring
-              conservative, less-invasive solutions wherever
-              appropriate, rather than relying unnecessarily on
-              strong medications.
-            </p>
+           <p className="mt-5 leading-8 text-[#526B80]">
+  Our approach emphasises addressing the root causes of
+  health concerns and exploring conservative, less-invasive
+  solutions wherever appropriate, rather than relying
+  unnecessarily on strong medications.
+</p>
 
             <p className="mt-5 leading-8 text-[#526B80]">
               We believe in supporting the body's natural ability

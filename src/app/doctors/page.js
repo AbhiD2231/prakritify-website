@@ -54,30 +54,19 @@ const doctors = [
   },
 ];
 
-const specialities = [
-  "All",
-  "General Physician",
-  "Cardiologist",
-  "Dermatologist",
-  "Orthopedic",
-];
 
 export default function DoctorsPage() {
   const [search, setSearch] = useState("");
-  const [speciality, setSpeciality] = useState("All");
   const [selectedDoctor, setSelectedDoctor] = useState(null);
 
   const filteredDoctors = doctors.filter((doctor) => {
-    const matchesSearch =
-      doctor.name.toLowerCase().includes(search.toLowerCase()) ||
-      doctor.location.toLowerCase().includes(search.toLowerCase()) ||
-      doctor.specialty.toLowerCase().includes(search.toLowerCase());
+  const matchesSearch =
+    doctor.name.toLowerCase().includes(search.toLowerCase()) ||
+    doctor.location.toLowerCase().includes(search.toLowerCase()) ||
+    doctor.specialty.toLowerCase().includes(search.toLowerCase());
 
-    const matchesSpeciality =
-      speciality === "All" || doctor.specialty === speciality;
-
-    return matchesSearch && matchesSpeciality;
-  });
+  return matchesSearch;
+});
 
   return (
     <main className="min-h-screen bg-[#F7FBFF] text-[#102B46]">
@@ -135,21 +124,8 @@ export default function DoctorsPage() {
           </p>
         </div>
 
-        <div className="mb-10 flex flex-wrap gap-3">
-          {specialities.map((item) => (
-            <button
-              key={item}
-              onClick={() => setSpeciality(item)}
-              className={`rounded-full px-5 py-3 text-sm font-medium transition ${
-                speciality === item
-                  ? "bg-[#102B46] text-white"
-                  : "border border-blue-100 bg-white text-[#526B80] hover:border-[#397FB5]"
-              }`}
-            >
-              {item}
-            </button>
-          ))}
-        </div>
+        
+          
 
         <div className="mb-5 text-sm text-[#718397]">
           {filteredDoctors.length} doctors found
