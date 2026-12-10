@@ -295,7 +295,7 @@ export default function ApproachPage() {
       {/* Footer */}
       <footer className="border-t border-[#DCEAF4] bg-white px-6 py-8">
         <div className="mx-auto flex max-w-7xl flex-col justify-between gap-4 text-sm text-[#718397] md:flex-row">
-          <p>© {new Date().getFullYear()} Prakritify. All rights reserved.</p>
+          <p>© 2026 Prakritify. All rights reserved.</p>
           <div className="flex gap-6">
             <Link href="/about" className="hover:text-[#397FB5]">About</Link>
             <Link href="/approach" className="hover:text-[#397FB5]">Our Approach</Link>
