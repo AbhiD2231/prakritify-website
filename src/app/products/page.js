@@ -7,6 +7,7 @@ import Image from "next/image";
 const products = [
   {
     name: "Seabuckthorn Oil",
+    slug: "seabuckthorn-oil",
     subtitle: "Daily wellness support",
     image: "/products/seabuckthorn.png",
     tag: "POPULAR",
@@ -15,6 +16,7 @@ const products = [
   },
   {
     name: "Bone Health",
+    slug: "bone-health",
     subtitle: "Calcium + D3 + K2",
     image: "/products/bonehealth.png",
     tag: "WELLNESS",
@@ -23,6 +25,7 @@ const products = [
   },
   {
     name: "Vitamin D3 + K2",
+    slug: "vitamin-d3-k2",
     subtitle: "Essential vitamin support",
     image: "/products/vitamin%20bcomplex.png",
     tag: "ESSENTIAL",
@@ -31,6 +34,7 @@ const products = [
   },
   {
     name: "Diabetes Health",
+    slug: "diabetes-health",
     subtitle: "Liposomal Berberine",
     image: "/products/diabetese.png",
     tag: "WELLNESS",
@@ -39,6 +43,7 @@ const products = [
   },
   {
     name: "Liver Detox",
+    slug: "liver-detox",
     subtitle: "Liver Care",
     image: "/products/liver%20detox.png",
     tag: "HERBAL CARE",
@@ -190,14 +195,12 @@ export default function ProductsPage() {
                   </p>
                 )}
 
-                <button
-                  onClick={() =>
-                    alert("Product details will be added in a later step.")
-                  }
-                  className="mt-6 w-full rounded-full bg-[#102B46] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#397FB5]"
-                >
-                  View Product →
-                </button>
+                <a
+  href={`/products/${product.slug}`}
+  className="mt-6 block w-full rounded-full bg-[#102B46] px-6 py-3 text-center text-sm font-semibold text-white transition hover:bg-[#397FB5]"
+>
+  View Product →
+</a>
               </div>
             </article>
           ))}

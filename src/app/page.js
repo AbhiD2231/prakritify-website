@@ -95,67 +95,188 @@ export default function Home() {
 
 
 
-{/* Hero - Minimal Premium Product Showcase */}
+
+{/* Hero - Root Cause Focus */}
 <section
   id="home"
-  className="overflow-hidden bg-[#F3F9FC] px-6 py-16 md:py-24"
+  className="overflow-hidden bg-gradient-to-b from-[#EAF7FF] via-[#DDF1FF] to-[#C5E5F7] px-6 pt-16 md:pt-20"
 >
-  <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2">
+  <div className="mx-auto max-w-7xl text-center">
 
-    {/* Left side */}
-    <div>
-      <span className="inline-flex rounded-full border border-[#D5E8F4] bg-white px-4 py-2 text-xs font-bold uppercase tracking-widest text-[#397FB5]">
-        The Prakritify Collection
+    <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#397FB5]">
+      Prakritify Healthcare
+    </span>
+
+    <h1 className="mx-auto mt-7 max-w-5xl text-4xl font-bold leading-tight tracking-tight text-[#102B46] md:text-6xl">
+      Result oriented solutions
+      <span className="block">
+        addressing root cause
       </span>
+    </h1>
 
-      <h1 className="mt-7 text-5xl font-semibold leading-tight tracking-tight text-[#102B46] md:text-6xl">
-        Good health starts with
-        <span className="block text-[#397FB5]">
-          thoughtful choices.
+    <p className="mx-auto mt-6 max-w-2xl text-base leading-8 text-[#526B80] md:text-lg">
+      Natural, purposeful formulations built to work on the source
+      of a concern, not just the signs of it.
+    </p>
+
+    {/* Three Commitments */}
+    <div className="mt-9 flex flex-wrap justify-center gap-3">
+
+      <div className="flex items-center gap-2 rounded-full bg-white px-5 py-3 shadow-md">
+        <span className="text-[#397FB5]">✧</span>
+        <span className="text-sm font-semibold text-[#102B46]">
+          Quality Ingredients
         </span>
-      </h1>
-
-      <p className="mt-6 max-w-md text-base leading-8 text-[#64798A]">
-        Discover our wellness collection and explore products
-        for your everyday lifestyle.
-      </p>
-
-      <div className="mt-8 flex flex-wrap gap-4">
-        <a
-          href="/products"
-          className="rounded-full bg-[#102B46] px-8 py-4 text-sm font-semibold text-white shadow-md transition hover:-translate-y-1 hover:bg-[#397FB5]"
-        >
-          Explore Collection →
-        </a>
-
-        <a
-          href="/about"
-          className="rounded-full border border-[#C8DCE9] bg-white px-8 py-4 text-sm font-semibold text-[#102B46] transition hover:bg-[#EAF7FF]"
-        >
-          Our Story
-        </a>
       </div>
 
-      <div className="mt-10 border-t border-[#D9E8F0] pt-6 text-xs font-medium text-[#64798A]">
-        Nature-inspired wellness · Thoughtful product collection
+      <div className="flex items-center gap-2 rounded-full bg-white px-5 py-3 shadow-md">
+        <span className="text-[#397FB5]">⚗</span>
+        <span className="text-sm font-semibold text-[#102B46]">
+          Scientifically Designed
+        </span>
       </div>
+
+      <div className="flex items-center gap-2 rounded-full bg-white px-5 py-3 shadow-md">
+        <span className="text-[#397FB5]">♢</span>
+        <span className="text-sm font-semibold text-[#102B46]">
+          Evidence Based
+        </span>
+      </div>
+
     </div>
 
-    {/* Right side: Five product images only */}
+  </div>
+
+  
+{/* Plant and Root Illustration */}
+<div className="relative mx-auto mt-14 max-w-6xl">
+  <div className="relative h-[260px] overflow-hidden rounded-t-sm sm:h-[300px]">
+
+    {/* Dark soil */}
+    <div className="absolute inset-x-0 bottom-0 h-[115px] bg-gradient-to-b from-[#397FB5] to-[#102B46] sm:h-[135px]" />
+
+    {/* Complete plant and root illustration */}
+    <svg
+      viewBox="0 0 900 300"
+      preserveAspectRatio="xMidYMid meet"
+      className="absolute inset-0 h-full w-full"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      {/* Plant stem */}
+      <path
+        d="M450 65 V165"
+        stroke="#102B46"
+        strokeWidth="5"
+        strokeLinecap="round"
+      />
+
+      {/* Left leaf */}
+      <path
+        d="M450 105 C405 100 380 65 390 35 C425 38 450 65 450 105Z"
+        fill="#69AEDD"
+      />
+
+      {/* Right leaf */}
+      <path
+        d="M450 85 C480 35 525 30 545 48 C530 85 490 105 450 85Z"
+        fill="#397FB5"
+      />
+
+      {/* Smaller leaf */}
+      <path
+        d="M450 135 C475 105 510 105 520 120 C505 150 475 155 450 135Z"
+        fill="#78B8E4"
+      />
+
+      {/* Main roots */}
+      <g
+        stroke="#EAF7FF"
+        strokeWidth="3"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <path d="M450 165 C450 205 450 245 450 300" />
+        <path d="M450 165 C425 205 390 235 345 270 L315 300" />
+        <path d="M450 165 C475 205 510 235 555 270 L585 300" />
+        <path d="M440 190 C395 195 350 215 300 240" />
+        <path d="M460 190 C505 195 550 215 600 240" />
+        <path d="M420 220 C390 230 365 245 350 260" />
+        <path d="M480 220 C510 230 535 245 550 260" />
+        <path d="M450 225 C435 250 425 275 420 300" />
+        <path d="M450 225 C465 250 475 275 480 300" />
+      </g>
+
+      {/* Root centre */}
+      <circle cx="450" cy="166" r="5" fill="#FFFFFF" />
+    </svg>
+
+  </div>
+</div>
+
+</section>
+
+
+{/* Product Showcase - Below Root Illustration */}
+<section className="bg-white px-6 py-20 md:py-28">
+  <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2">
+
+    
+{/* Left Content - Prakritify Promise */}
+<div className="flex flex-col justify-center">
+
+  <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#397FB5]">
+    PRAKRITIFY PROMISE
+  </span>
+
+  <h2 className="mt-7 text-4xl font-bold leading-tight tracking-tight text-[#102B46] md:text-5xl">
+    Combining evidence, experience and nature
+    <span className="text-[#397FB5]"> for better health.</span>
+  </h2>
+
+  <p className="mt-6 max-w-lg text-base leading-8 text-[#64798A]">
+    Every Prakritify product brings together natural ingredients,
+    scientific research and careful manufacturing, so you can
+    trust what you take.
+  </p>
+
+  <div className="mt-8 flex flex-wrap gap-4">
+
+    <a
+      href="/about"
+      className="rounded-full bg-[#397FB5] px-7 py-4 text-sm font-semibold text-white shadow-md transition hover:-translate-y-1 hover:bg-[#102B46]"
+    >
+      See how we ensure quality →
+    </a>
+
+    <a
+      href="/products"
+      className="rounded-full border border-[#C8DCE9] bg-white px-7 py-4 text-sm font-semibold text-[#102B46] transition hover:bg-[#EAF7FF]"
+    >
+      Explore products
+    </a>
+
+  </div>
+
+</div>
+
+
+    {/* Right Side - Product Images */}
     <div className="rounded-[30px] bg-[#E5F1F7] p-4 shadow-xl sm:p-6">
       <div className="grid grid-cols-2 gap-4">
 
+        {/* Featured Product */}
         <div className="row-span-2 flex min-h-[340px] items-center justify-center overflow-hidden rounded-2xl bg-white p-3 sm:min-h-[440px]">
           <Image
             src={products[0].image}
             alt={products[0].name}
             width={500}
             height={600}
-            priority
             className="h-full w-full object-contain transition duration-500 hover:scale-105"
           />
         </div>
 
+        {/* Remaining Products */}
         {products.slice(1).map((product) => (
           <div
             key={product.name}
@@ -176,7 +297,6 @@ export default function Home() {
 
   </div>
 </section>
-
 
 
 
@@ -236,65 +356,108 @@ export default function Home() {
       </section>
 
 
-{/* Why Choose Prakritify */}
-<section id="conditions" className="bg-[#F7FBFF] px-6 py-20 md:py-24">
+
+{/* Why Choose Us - Quality at Every Step */}
+<section className="bg-gradient-to-br from-[#EAF7FF] via-[#DDF1FF] to-[#C5E5F7] px-6 py-20 md:py-24">
+
   <div className="mx-auto max-w-7xl">
 
-    <div className="mb-14 text-center">
+    {/* Section Heading */}
+    <div className="mb-12 text-center">
       <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#397FB5]">
-        The Prakritify difference
+        Why Choose Us
       </span>
 
-      <h2 className="mt-4 text-4xl font-semibold tracking-tight text-[#102B46] md:text-5xl">
-        Healthcare made simpler
+      <h2 className="mt-4 text-3xl font-bold text-[#102B46] md:text-4xl">
+        Quality at every step
       </h2>
-
-      <p className="mx-auto mt-4 max-w-2xl leading-8 text-[#718397]">
-        A convenient place to explore healthcare services, discover
-        care options and learn more about everyday wellness.
-      </p>
     </div>
 
-    <div className="grid gap-7 md:grid-cols-3">
+    {/* Five Quality Cards */}
+    <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
 
       {[
         {
-          icon: "🩺",
-          title: "Explore Healthcare",
-          description: "Discover doctors, clinics and different healthcare specialities."
+          icon: "✧",
+          title: "Top Quality Ingredients",
+          description:
+            "Carefully sourced natural ingredients, chosen for purity and potency.",
         },
         {
-          icon: "💙",
-          title: "Discover Care Options",
-          description: "Explore available healthcare categories and understand your options."
+          icon: "⚗",
+          title: "Scientifically Formulated",
+          description:
+            "Formulas built on research, with ingredients in meaningful combinations.",
         },
         {
-          icon: "🌿",
-          title: "Everyday Wellness",
-          description: "Explore wellness products and helpful health-related information."
-        }
+          icon: "▤",
+          title: "Best Manufacturing Facilities",
+          description:
+            "Made in modern facilities that follow strict hygiene and quality standards.",
+        },
+        {
+          icon: "⚙",
+          title: "Latest Technology",
+          description:
+            "Advanced processes, such as liposomal delivery, to help your body absorb more.",
+        },
+        {
+          icon: "♢",
+          title: "Stringent Testing",
+          description:
+            "Each batch is checked for quality and safety before reaching you.",
+        },
       ].map((item) => (
         <div
           key={item.title}
-          className="rounded-3xl border border-blue-100 bg-white p-8 shadow-sm transition duration-300 hover:-translate-y-2 hover:shadow-xl"
+          className="rounded-2xl border border-white/80 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-2 hover:shadow-xl"
         >
-          <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[#EAF7FF] text-3xl">
+          <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#EAF7FF] text-2xl text-[#397FB5]">
             {item.icon}
           </div>
 
-          <h3 className="mt-7 text-xl font-semibold text-[#102B46]">
+          <h3 className="mt-5 text-base font-bold leading-snug text-[#102B46]">
             {item.title}
           </h3>
 
-          <p className="mt-3 leading-7 text-[#718397]">
+          <p className="mt-3 text-sm leading-6 text-[#718397]">
             {item.description}
           </p>
         </div>
       ))}
 
     </div>
+
+    {/* Bottom CTA Banner */}
+    <div className="mt-12 flex flex-col items-start justify-between gap-7 rounded-3xl bg-[#102B46] p-8 text-white md:flex-row md:items-center md:p-10">
+
+      <div className="max-w-2xl">
+        <h3 className="text-2xl font-bold leading-tight md:text-3xl">
+          Nature you can trust, science you can rely on.
+        </h3>
+
+        <p className="mt-3 text-sm leading-7 text-blue-100">
+          Explore our range of wellness products, or speak with a doctor
+          to find what suits you.
+        </p>
+      </div>
+
+      <div className="flex shrink-0 flex-wrap gap-3">
+        <a
+          href="/products"
+          className="rounded-full bg-white px-6 py-3 text-sm font-semibold text-[#102B46] transition hover:bg-[#DDF1FF]"
+        >
+          Shop Products
+        </a>
+
+        
+      </div>
+
+    </div>
+
   </div>
 </section>
+
 
 
       {/* Products */}

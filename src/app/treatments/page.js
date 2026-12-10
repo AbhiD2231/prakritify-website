@@ -3,117 +3,81 @@
 
 import { useState } from "react";
 
+
 const treatments = [
   {
-    name: "General Healthcare",
-    category: "Primary Care",
-    description:
-      "Explore general health consultations and routine healthcare services.",
-    icon: "🩺",
-    speciality: "General Physician",
-    details:
-      "General healthcare focuses on routine consultations, preventive care and support for common health concerns.",
-    services: [
-      "Routine health consultations",
-      "General health checkups",
-      "Preventive healthcare guidance",
-      "Common health concerns",
+    name: "Metabolic Conditions",
+    category: "Metabolic Health",
+    icon: "◈",
+    description: "Explore different areas related to metabolic health.",
+    conditions: [
+      "Diabetes",
+      "Liver Issues",
+      "Thyroid Issues",
     ],
   },
   {
-    name: "Heart Care",
-    category: "Cardiology",
-    description:
-      "Explore healthcare services related to heart health.",
-    icon: "❤️",
-    speciality: "Cardiologist",
-    details:
-      "Heart care focuses on cardiovascular health, heart-related concerns and maintaining a healthy lifestyle.",
-    services: [
-      "Heart health consultations",
-      "Cardiovascular risk assessment",
-      "Blood pressure management",
-      "Heart health guidance",
-    ],
-  },
-  {
-    name: "Skin & Hair Care",
-    category: "Dermatology",
-    description:
-      "Discover treatment options for common skin and hair concerns.",
-    icon: "✨",
-    speciality: "Dermatologist",
-    details:
-      "Dermatology focuses on skin, hair and nail health, including consultations for common skin and hair concerns.",
-    services: [
-      "Skin health consultations",
-      "Hair and scalp concerns",
-      "Acne and skincare guidance",
-      "General dermatology support",
-    ],
-  },
-  {
-    name: "Bone & Joint Care",
-    category: "Orthopedics",
-    description:
-      "Explore care options for bones, joints and mobility.",
+    name: "Bone n Joint Issues",
+    category: "Bone & Joint Health",
     icon: "🦴",
-    speciality: "Orthopedic",
-    details:
-      "Orthopedic care focuses on bones, joints, muscles and mobility-related concerns.",
-    services: [
-      "Joint health consultations",
-      "Bone health guidance",
-      "Mobility-related concerns",
-      "Musculoskeletal care",
-    ],
+    description: "Explore bone, joint and mobility-related concerns.",
+    conditions: [],
   },
   {
-    name: "Diabetes Care",
-    category: "Endocrinology",
-    description:
-      "Find healthcare support for diabetes management.",
-    icon: "🩸",
-    speciality: "Endocrinologist",
-    details:
-      "Diabetes care focuses on blood sugar management, metabolic health and ongoing professional guidance.",
-    services: [
-      "Diabetes consultations",
-      "Blood sugar monitoring guidance",
-      "Metabolic health support",
-      "Lifestyle management guidance",
-    ],
-  },
-  {
-    name: "Digestive Health",
-    category: "Gastroenterology",
-    description:
-      "Explore care options for digestive and gut health.",
+    name: "Gut Issues",
+    category: "Gut Health",
     icon: "🌿",
-    speciality: "Gastroenterologist",
-    details:
-      "Digestive healthcare focuses on the digestive system and common concerns related to gut health.",
-    services: [
-      "Digestive health consultations",
-      "Gut health guidance",
-      "Common digestive concerns",
-      "Nutrition and lifestyle guidance",
+    description: "Explore common digestive and gut-related concerns.",
+    conditions: [
+      "Bloating",
+      "Constipation",
+      "SIBO",
+      "Leaky Gut",
+      "GERD",
     ],
   },
+  {
+    name: "Infertility",
+    category: "Reproductive Health",
+    icon: "✿",
+    description: "Explore reproductive health and well-being.",
+    conditions: [],
+  },
+  {
+    name: "General Wellness",
+    category: "Overall Well-being",
+    icon: "✧",
+    description: "Explore general wellness and lifestyle-related health.",
+    conditions: [],
+  },
+
+  {
+  name: "Skin & Hair Care",
+  category: "Skin & Hair Health",
+  icon: "✨",
+  description: "Explore skin, hair and scalp-related health concerns.",
+  conditions: [
+    "Skin Care",
+    "Hair Care",
+    "Scalp Issues",
+  ],
+},
+
 ];
 
-export default function TreatmentsPage() {
-  const [search, setSearch] = useState("");
-  const [selectedTreatment, setSelectedTreatment] = useState(null);
+const futureTreatments = [
+  "Autoimmune Conditions",
+  "Allergies",
+];
 
-  const filteredTreatments = treatments.filter((treatment) =>
-    `${treatment.name} ${treatment.category} ${treatment.speciality}`
-      .toLowerCase()
-      .includes(search.toLowerCase())
-  );
+
+export default function TreatmentsPage() {
+  const [selectedTreatment, setSelectedTreatment] = useState(null);
 
   return (
     <main className="min-h-screen bg-[#F7FBFF] text-[#102B46]">
+
+      {/* Navigation */}
       <header className="border-b border-blue-100 bg-white">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
           <a href="/" className="text-2xl font-bold">
@@ -129,64 +93,61 @@ export default function TreatmentsPage() {
         </div>
       </header>
 
-      <section className="bg-gradient-to-br from-[#EAF7FF] to-[#BBDFF5] px-6 py-20">
-        <div className="mx-auto max-w-7xl text-center">
+      {/* Hero */}
+      <section className="bg-gradient-to-br from-[#EAF7FF] via-[#DDF1FF] to-[#BBDFF5] px-6 py-24">
+        <div className="mx-auto max-w-4xl text-center">
           <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#397FB5]">
-            Healthcare solutions
+            Prakritify Healthcare
           </span>
 
-          <h1 className="mt-5 text-4xl font-semibold md:text-6xl">
-            Explore treatments
-            <br />
-            <span className="text-[#397FB5]">for better health.</span>
+          <h1 className="mt-5 text-4xl font-semibold leading-tight md:text-6xl">
+            Begin your Journey
+<br />
+<span className="text-[#397FB5]">
+  to Better Health.
+</span>
           </h1>
 
-          <p className="mx-auto mt-5 max-w-2xl leading-8 text-[#526B80]">
-            Discover healthcare categories and explore care options
-            for different health needs.
+          <p className="mx-auto mt-6 max-w-2xl text-base leading-8 text-[#526B80]">
+            Explore different health areas and discover the integrated
+            approach of Prakritify towards better health and well-being.
           </p>
-
-          <div className="mx-auto mt-9 max-w-2xl rounded-2xl bg-white p-3 shadow-lg">
-            <input
-              type="text"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search treatments or specialities..."
-              className="w-full rounded-xl px-4 py-4 text-sm outline-none placeholder:text-gray-400"
-            />
-          </div>
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-6 py-16">
-        <div className="mb-10">
-          <h2 className="text-3xl font-semibold">
-            Browse healthcare categories
+      {/* Health Conditions */}
+      <section className="mx-auto max-w-7xl px-6 py-16 md:py-20">
+
+        <div className="mb-12">
+          <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#397FB5]">
+            Our Focus Areas
+          </span>
+
+          <h2 className="mt-4 text-3xl font-semibold md:text-4xl">
+            Explore Our Health Categories
           </h2>
+
           <p className="mt-3 text-[#718397]">
-            Explore different areas of healthcare.
+            Discover the health conditions covered across our focus areas.
           </p>
         </div>
 
-        <p className="mb-5 text-sm text-[#718397]">
-          {filteredTreatments.length} categories found
-        </p>
+        <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
 
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {filteredTreatments.map((treatment) => (
+          {treatments.map((treatment, index) => (
             <article
               key={treatment.name}
-              className="group flex flex-col rounded-3xl border border-blue-100 bg-white p-7 shadow-sm transition duration-300 hover:-translate-y-2 hover:border-[#BBDFF5] hover:shadow-xl"
+              className="group flex flex-col rounded-3xl border border-blue-100 bg-white p-8 shadow-sm transition duration-300 hover:-translate-y-2 hover:border-[#BBDFF5] hover:shadow-xl"
             >
-              <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[#EAF7FF] text-3xl transition duration-300 group-hover:scale-110">
+              <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[#EAF7FF] text-3xl text-[#397FB5] transition duration-300 group-hover:scale-110">
                 {treatment.icon}
               </div>
 
-              <p className="mt-6 text-xs font-bold uppercase tracking-wider text-[#397FB5]">
+              <p className="mt-7 text-xs font-bold uppercase tracking-wider text-[#397FB5]">
                 {treatment.category}
               </p>
 
-              <h3 className="mt-2 text-xl font-semibold">
+              <h3 className="mt-3 text-xl font-semibold leading-snug">
                 {treatment.name}
               </h3>
 
@@ -194,28 +155,32 @@ export default function TreatmentsPage() {
                 {treatment.description}
               </p>
 
+              {treatment.conditions.length > 0 && (
+                <div className="mt-5 flex flex-wrap gap-2">
+                  {treatment.conditions.map((condition) => (
+                    <span
+                      key={condition}
+                      className="rounded-full border border-[#DCEAF4] bg-[#F7FBFF] px-3 py-2 text-xs font-medium text-[#526B80]"
+                    >
+                      {condition}
+                    </span>
+                  ))}
+                </div>
+              )}
+
               <button
                 onClick={() => setSelectedTreatment(treatment)}
-                className="mt-6 self-start font-semibold text-[#397FB5] transition hover:text-[#102B46]"
+                className="mt-7 self-start font-semibold text-[#397FB5] transition hover:text-[#102B46]"
               >
                 Explore Details →
               </button>
             </article>
           ))}
-        </div>
 
-        {filteredTreatments.length === 0 && (
-          <div className="rounded-2xl border border-blue-100 bg-white py-14 text-center">
-            <h3 className="text-xl font-semibold">
-              No categories found
-            </h3>
-            <p className="mt-2 text-sm text-[#718397]">
-              Try searching for another treatment.
-            </p>
-          </div>
-        )}
+        </div>
       </section>
 
+      {/* Details Modal */}
       {selectedTreatment && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center bg-[#102B46]/60 px-4 py-6 backdrop-blur-sm"
@@ -230,7 +195,7 @@ export default function TreatmentsPage() {
           >
             <button
               onClick={() => setSelectedTreatment(null)}
-              aria-label="Close treatment details"
+              aria-label="Close details"
               className="absolute right-5 top-5 flex h-9 w-9 items-center justify-center rounded-full bg-[#EAF7FF] text-xl hover:bg-[#DDF2FF]"
             >
               ×
@@ -248,64 +213,63 @@ export default function TreatmentsPage() {
 
                 <h2
                   id="treatment-title"
-                  className="mt-1 text-xl font-bold"
+                  className="mt-2 text-xl font-bold"
                 >
                   {selectedTreatment.name}
                 </h2>
               </div>
             </div>
 
-            <div className="mt-8">
-              <h3 className="font-semibold">About this healthcare category</h3>
-
-              <p className="mt-3 text-sm leading-7 text-[#718397]">
-                {selectedTreatment.details}
-              </p>
-            </div>
-
-            <div className="mt-7">
-              <h3 className="font-semibold">Areas of care</h3>
-
-              <div className="mt-4 space-y-3">
-                {selectedTreatment.services.map((service) => (
-                  <div key={service} className="flex items-start gap-3">
-                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#EAF7FF] text-xs font-bold text-[#397FB5]">
-                      ✓
-                    </span>
-                    <p className="text-sm text-[#526B80]">{service}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="mt-7 rounded-2xl bg-[#EAF7FF] p-5">
-              <p className="text-xs text-[#718397]">
-                Related medical speciality
-              </p>
-
-              <p className="mt-2 font-semibold">
-                {selectedTreatment.speciality}
-              </p>
-
-              <a
-                href="/doctors"
-                className="mt-5 inline-flex rounded-full bg-[#102B46] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#397FB5]"
-              >
-                Explore Doctors →
-              </a>
-            </div>
-
-            <p className="mt-5 text-xs leading-5 text-[#718397]">
-              Information is provided for general awareness. Consult a
-              qualified healthcare professional for individual medical advice.
+            <p className="mt-7 leading-7 text-[#718397]">
+              {selectedTreatment.description}
             </p>
+
+            {selectedTreatment.conditions.length > 0 && (
+              <div className="mt-7">
+                <h3 className="font-semibold">
+                  Conditions Covered
+                </h3>
+
+                <div className="mt-4 space-y-3">
+                  {selectedTreatment.conditions.map((condition) => (
+                    <div key={condition} className="flex items-center gap-3">
+                      <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#EAF7FF] text-sm font-bold text-[#397FB5]">
+                        ✓
+                      </span>
+
+                      <p className="text-sm text-[#526B80]">
+                        {condition}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            <div className="mt-8 rounded-2xl bg-[#EAF7FF] p-5">
+              <p className="text-sm leading-7 text-[#526B80]">
+                Prakritify brings together Functional Medicine, Ayurveda,
+                Nutrition, Exercise and Yoga as part of its integrated
+                approach to health and well-being.
+              </p>
+            </div>
+
+            <a
+              href="/contact"
+              className="mt-7 inline-flex rounded-full bg-[#102B46] px-7 py-3 text-sm font-semibold text-white transition hover:bg-[#397FB5]"
+            >
+              Contact Prakritify →
+            </a>
           </div>
         </div>
       )}
 
+      {/* Footer */}
       <footer className="bg-[#102B46] px-6 py-8 text-center text-sm text-blue-100">
-        © 2026 Prakritify. All rights reserved.
+        <p>© 2026 Prakritify. All rights reserved.</p>
+        <p className="mt-2">Wellness, rooted in nature.</p>
       </footer>
+
     </main>
   );
 }
