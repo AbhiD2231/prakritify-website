@@ -101,12 +101,7 @@ export default function ProductsPage() {
 
           <div className="flex items-center gap-2">
 
-            <Link
-              href="/contact"
-              className="rounded-full bg-[#102B46] px-5 py-3 text-xs font-semibold text-white hover:bg-[#397FB5]"
-            >
-              Get in Touch
-            </Link>
+            
             <Link
               href="/"
               className="hidden rounded-full border border-[#C8DCE9] bg-white px-4 py-3 text-xs font-semibold sm:inline-block"
