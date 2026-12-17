@@ -1,264 +1,258 @@
 
 "use client";
 
-import Link from "next/link";
+import { useState } from "react";
 
-const foundations = [
-  { icon: "💧", name: "Detoxification" },
-  { icon: "🥗", name: "Right Diet" },
-  { icon: "🍎", name: "Nutrition" },
-  { icon: "🌿", name: "Improved Digestion" },
-  { icon: "🧘", name: "Stress Reduction" },
-  { icon: "🌙", name: "Sleep Improvement" },
-  { icon: "🏃", name: "Exercise / Yoga" },
-  { icon: "🌱", name: "Herbal Formulations & Supplements" },
-];
-
-const conditions = [
+const articles = [
   {
-    number: "01",
-    icon: "⌁",
-    name: "Metabolic Conditions",
-    description:
-      "Explore focused support for metabolic and lifestyle-related health concerns.",
-    tags: ["Diabetes", "Liver Issues", "Thyroid Issues"],
-  },
-  {
-    number: "02",
-    icon: "⚒",
-    name: "Bone & Joint Issues",
-    description:
-      "Explore bone, joint and mobility-related health concerns.",
-    tags: [],
-  },
-  {
-    number: "03",
+    title: "Building Healthy Everyday Habits",
+    category: "General Wellness",
+    date: "Wellness Guide",
     icon: "🌿",
-    name: "Gut Issues",
     description:
-      "Explore common digestive concerns and approaches to gut well-being.",
-    tags: ["Bloating", "Constipation", "SIBO", "Leaky Gut", "GERD"],
+      "Explore simple lifestyle habits, balanced routines and everyday wellness practices.",
+    readTime: "5 min read",
   },
   {
-    number: "04",
-    icon: "♡",
-    name: "Infertility",
+    title: "Understanding Metabolic Health",
+    category: "Metabolic Health",
+    date: "Health Education",
+    icon: "💙",
     description:
-      "Explore reproductive health and well-being with appropriate professional guidance.",
-    tags: [],
+      "Learn about metabolism, energy balance and factors that influence metabolic health.",
+    readTime: "7 min read",
   },
   {
-    number: "05",
-    icon: "✧",
-    name: "General Wellness",
+    title: "A Beginner's Guide to Gut Health",
+    category: "Gut Health",
+    date: "Wellness Guide",
+    icon: "🌱",
     description:
-      "Explore everyday support for energy, immunity and balance.",
-    tags: [],
+      "Understand digestion, gut health and the role of everyday lifestyle choices.",
+    readTime: "6 min read",
   },
   {
-    number: "06",
-    icon: "✿",
-    name: "Skin & Hair Care",
+    title: "Understanding Joint Health",
+    category: "Joint Health",
+    date: "Health Education",
+    icon: "🦴",
     description:
-      "Explore skin, hair and scalp-related health concerns.",
-    tags: ["Skin Care", "Hair Care", "Scalp Issues"],
+      "Explore general information about joint health, mobility and healthy movement.",
+    readTime: "5 min read",
+  },
+  {
+    title: "Understanding Reproductive Health",
+    category: "Reproductive Health",
+    date: "Health Education",
+    icon: "🤍",
+    description:
+      "Learn about reproductive health and the importance of informed healthcare.",
+    readTime: "8 min read",
+  },
+  {
+    title: "Everyday Nutrition and Wellness",
+    category: "Nutrition",
+    date: "Wellness Guide",
+    icon: "🥗",
+    description:
+      "Discover the basics of balanced nutrition and healthy food choices.",
+    readTime: "6 min read",
   },
 ];
 
-export default function TreatmentsPage() {
+const categories = [
+  "All",
+  "General Wellness",
+  "Metabolic Health",
+  "Gut Health",
+  "Joint Health",
+  "Reproductive Health",
+  "Nutrition",
+];
+
+export default function BlogPage() {
+  const [search, setSearch] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState("All");
+
+  const filteredArticles = articles.filter((article) => {
+    const matchesSearch =
+      `${article.title} ${article.description} ${article.category}`
+        .toLowerCase()
+        .includes(search.toLowerCase());
+
+    const matchesCategory =
+      selectedCategory === "All" ||
+      article.category === selectedCategory;
+
+    return matchesSearch && matchesCategory;
+  });
+
   return (
-    <main className="min-h-screen overflow-hidden bg-gradient-to-br from-[#EAF7FF] via-[#DDF1FF] to-[#C5E5F7] text-[#102B46]">
+    <main className="min-h-screen bg-white text-[#102B46]">
 
-      {/* Header */}
-      <header className="border-b border-white/60 bg-white/70 px-5 py-5 backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4">
-          <Link href="/" className="text-xl font-bold tracking-tight">
-            🌿 Prakritify
-          </Link>
+      {/* Navigation */}
+      <header className="border-b border-blue-100 bg-white">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
+          <a href="/" className="flex items-center">
+  <img
+    src="/images/logo.png"
+    alt="Prakritify"
+    className="h-10 w-auto object-contain"
+  />
+</a>
 
-          <nav className="hidden items-center gap-7 text-sm font-medium text-[#526B80] md:flex">
-            <Link href="/about" className="hover:text-[#397FB5]">
-              Our Approach
-            </Link>
-            <Link href="/treatments" className="hover:text-[#397FB5]">
-              Conditions
-            </Link>
-            <Link href="/products" className="hover:text-[#397FB5]">
-              Products
-            </Link>
-            <Link href="/contact" className="hover:text-[#397FB5]">
-              Contact
-            </Link>
-          </nav>
-
-          
-<div className="flex w-full flex-wrap items-center justify-center gap-3 sm:w-auto">
-
-  
-  <Link
-    href="/"
-    className="inline-flex items-center justify-center whitespace-nowrap rounded-full border border-[#C8DCE9] bg-white px-4 py-3 text-xs font-semibold text-[#102B46] transition hover:bg-[#EAF7FF]"
-  >
-    ← Back to Home
-  </Link>
-
-</div>
-
+          <a
+            href="/"
+            className="text-sm font-semibold text-[#397FB5] hover:text-[#102B46]"
+          >
+            ← Back to Home
+          </a>
         </div>
       </header>
 
       {/* Hero */}
-      <section className="px-5 pb-16 pt-16 text-center md:pt-20">
-        <div className="mx-auto max-w-5xl">
-
-          <span className="text-xs font-bold uppercase tracking-[0.3em] text-[#397FB5]">
-            Holistic Wellness
+      <section className="bg-gradient-to-br from-[#EAF7FF] via-[#DDF1FF] to-[#BBDFF5] px-6 py-20 md:py-24">
+        <div className="mx-auto max-w-7xl text-center">
+          <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#397FB5]">
+            Knowledge & Wellness
           </span>
 
-          <h1 className="mt-6 text-4xl font-bold leading-tight tracking-tight md:text-6xl">
-            Begin your journey
-            <span className="block text-[#397FB5]">
-              to better health.
-            </span>
+          <h1 className="mt-5 text-5xl font-semibold tracking-tight md:text-7xl">
+            Health & Wellness
+            <br />
+            <span className="text-[#397FB5]">Journal.</span>
           </h1>
 
-          <p className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-[#526B80] md:text-base">
-            A natural, whole-body approach built on thoughtful foundations
-            of lasting wellness.
+          <p className="mx-auto mt-6 max-w-2xl leading-8 text-[#526B80]">
+            Explore informative articles, healthcare insights and
+            everyday wellness topics to support informed choices.
           </p>
 
-          {/* Wellness Foundations */}
-          <div className="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-4">
-            {foundations.map((item) => (
-              <div
-                key={item.name}
-                className="flex min-h-[105px] flex-col items-center justify-center gap-3 rounded-2xl border border-white/80 bg-white/90 p-4 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
-              >
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EAF7FF] text-xl">
-                  {item.icon}
-                </div>
-                <p className="text-center text-xs font-semibold text-[#102B46]">
-                  {item.name}
-                </p>
-              </div>
-            ))}
+          <div className="mx-auto mt-9 max-w-2xl rounded-2xl bg-white p-3 shadow-lg">
+            <input
+              type="text"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Search health articles..."
+              className="w-full rounded-xl px-4 py-4 text-sm outline-none placeholder:text-gray-400"
+            />
           </div>
         </div>
       </section>
 
-      {/* Conditions */}
-      <section className="px-5 pb-20">
-        <div className="mx-auto max-w-6xl">
+      {/* Featured Article */}
+      <section className="mx-auto max-w-7xl px-6 py-16">
+        <div className="grid overflow-hidden rounded-3xl border border-blue-100 bg-[#F7FBFF] md:grid-cols-2">
 
-          <div className="mb-10 text-center">
-            <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#397FB5]">
-              Conditions We Support
+          <div className="flex min-h-72 items-center justify-center bg-gradient-to-br from-[#DDF2FF] to-[#BBDFF5]">
+            <span className="text-8xl">🌿</span>
+          </div>
+
+          <div className="flex flex-col justify-center p-8 md:p-12">
+            <span className="text-xs font-bold uppercase tracking-widest text-[#397FB5]">
+              Featured Article
             </span>
 
-            <h2 className="mt-4 text-3xl font-bold md:text-4xl">
-              Care for your specific needs
-            </h2>
-          </div>
-
-          <div className="space-y-4">
-            {conditions.map((item) => (
-              <article
-                key={item.number}
-                className="grid gap-6 rounded-3xl border border-white bg-white p-6 shadow-sm transition duration-300 hover:shadow-lg md:grid-cols-[1fr_1fr] md:items-center md:p-8"
-              >
-
-                {/* Category Information */}
-                <div>
-                  <div className="flex items-start gap-4">
-                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#397FB5] text-xl text-white shadow-sm">
-                      {item.icon}
-                    </div>
-
-                    <div>
-                      <p className="text-[10px] font-bold tracking-widest text-[#397FB5]">
-                        {item.number}
-                      </p>
-
-                      <h3 className="mt-1 text-xl font-bold text-[#102B46]">
-                        {item.name}
-                      </h3>
-
-                      <p className="mt-2 max-w-md text-sm leading-6 text-[#718397]">
-                        {item.description}
-                      </p>
-
-                      <Link
-                        href="/contact"
-                        className="mt-4 inline-block text-xs font-bold text-[#397FB5] transition hover:text-[#102B46]"
-                      >
-                        Explore care options →
-                      </Link>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Condition Tags */}
-                {item.tags.length > 0 && (
-                  <div className="flex flex-wrap gap-2 md:justify-start">
-                    {item.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="rounded-full border border-[#DCEBF5] bg-[#F0F8FD] px-4 py-2 text-xs font-medium text-[#526B80]"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                )}
-
-              </article>
-            ))}
-          </div>
-
-        </div>
-      </section>
-
-      {/* Bottom CTA */}
-      <section className="px-5 pb-16">
-        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 rounded-3xl bg-[#102B46] p-8 text-white md:flex-row md:items-center md:p-10">
-
-          <div>
-            <h2 className="text-2xl font-bold">
-              Your first step starts today.
+            <h2 className="mt-5 text-3xl font-semibold leading-tight md:text-4xl">
+              Your Guide to Everyday Wellness
             </h2>
 
-            <p className="mt-3 max-w-xl text-sm leading-6 text-blue-100">
-              Speak with a doctor or explore our products to build a
-              path that suits your needs.
+            <p className="mt-5 leading-8 text-[#718397]">
+              Explore the foundations of everyday wellbeing,
+              from healthy routines to informed lifestyle choices.
+            </p>
+
+            <p className="mt-5 text-sm font-medium text-[#397FB5]">
+              General Wellness · 5 min read
             </p>
           </div>
 
-          <div className="flex flex-wrap gap-3">
-            <Link
-              href="/contact"
-              className="rounded-full bg-white px-5 py-3 text-xs font-semibold text-[#102B46] transition hover:bg-[#DDF1FF]"
-            >
-              Book a Consultation
-            </Link>
-
-            <Link
-              href="/products"
-              className="rounded-full border border-blue-300 px-5 py-3 text-xs font-semibold text-white transition hover:bg-white/10"
-            >
-              Explore Products
-            </Link>
-          </div>
-
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="border-t border-white/60 px-5 py-8">
-        <div className="mx-auto flex max-w-6xl flex-col justify-between gap-4 text-xs text-[#526B80] sm:flex-row">
-          <p className="font-bold text-[#102B46]">Prakritify</p>
-          <p>Wellness through thoughtful approaches.</p>
-          <p>© 2026 Prakritify. All rights reserved.</p>
+      {/* Article Listing */}
+      <section className="mx-auto max-w-7xl px-6 pb-20">
+        <div className="mb-10">
+          <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#397FB5]">
+            Explore our articles
+          </span>
+
+          <h2 className="mt-4 text-3xl font-semibold md:text-4xl">
+            Latest Health Insights
+          </h2>
         </div>
+
+        {/* Categories */}
+        <div className="mb-9 flex gap-3 overflow-x-auto pb-3">
+          {categories.map((category) => (
+            <button
+              key={category}
+              onClick={() => setSelectedCategory(category)}
+              className={`shrink-0 rounded-full px-5 py-3 text-sm font-medium transition ${
+                selectedCategory === category
+                  ? "bg-[#102B46] text-white"
+                  : "border border-blue-100 bg-white text-[#526B80] hover:border-[#397FB5]"
+              }`}
+            >
+              {category}
+            </button>
+          ))}
+        </div>
+
+        <p className="mb-6 text-sm text-[#718397]">
+          {filteredArticles.length} articles found
+        </p>
+
+        <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
+          {filteredArticles.map((article) => (
+            <article
+              key={article.title}
+              className="overflow-hidden rounded-3xl border border-blue-100 bg-white shadow-sm transition duration-300 hover:-translate-y-2 hover:shadow-xl"
+            >
+              <div className="flex h-48 items-center justify-center bg-gradient-to-br from-[#EAF7FF] to-[#BBDFF5]">
+                <span className="text-7xl">{article.icon}</span>
+              </div>
+
+              <div className="p-7">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#397FB5]">
+                  {article.category}
+                </span>
+
+                <h3 className="mt-4 text-xl font-semibold">
+                  {article.title}
+                </h3>
+
+                <p className="mt-3 text-sm leading-7 text-[#718397]">
+                  {article.description}
+                </p>
+
+                <div className="mt-6 flex items-center justify-between border-t border-blue-50 pt-5">
+                  <span className="text-xs text-[#718397]">
+                    {article.readTime}
+                  </span>
+                  <span className="text-xs font-semibold text-[#397FB5]">
+                    Coming Soon
+                  </span>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        {filteredArticles.length === 0 && (
+          <div className="rounded-2xl border border-blue-100 bg-[#F7FBFF] py-14 text-center">
+            <h3 className="text-xl font-semibold">No articles found</h3>
+            <p className="mt-2 text-sm text-[#718397]">
+              Try another search or category.
+            </p>
+          </div>
+        )}
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-[#102B46] px-6 py-8 text-center text-sm text-blue-100">
+        <p>© 2026 Prakritify. All rights reserved.</p>
+        <p className="mt-2">Wellness, rooted in nature.</p>
       </footer>
 
     </main>

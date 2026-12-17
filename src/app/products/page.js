@@ -88,9 +88,16 @@ export default function ProductsPage() {
       <header className="border-b border-white/60 bg-white/75 px-5 py-5 backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4">
 
-          <Link href="/" className="text-xl font-bold">
-            🌿 Prakritify
-          </Link>
+         <Link href="/" className="flex items-center">
+  <Image
+    src="/images/logo.png"
+    alt="Prakritify"
+    width={190}
+    height={70}
+    priority
+    className="h-10 w-auto object-contain"
+  />
+</Link>
 
           <nav className="hidden items-center gap-7 text-sm font-medium text-[#526B80] md:flex">
             <Link href="/" className="hover:text-[#397FB5]">Home</Link>
@@ -269,7 +276,15 @@ export default function ProductsPage() {
       {/* Footer */}
       <footer className="border-t border-white/60 px-6 py-8">
         <div className="mx-auto flex max-w-7xl flex-col justify-between gap-4 text-sm text-[#526B80] md:flex-row">
-          <p className="font-bold text-[#102B46]">Prakritify</p>
+          <Link href="/" className="flex items-center">
+  <Image
+    src="/images/logo.png"
+    alt="Prakritify"
+    width={190}
+    height={70}
+    className="h-10 w-auto object-contain"
+  />
+</Link>
           <p>Wellness through thoughtful approaches.</p>
           <p>© 2026 Prakritify. All rights reserved.</p>
         </div>

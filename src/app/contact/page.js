@@ -28,9 +28,13 @@ export default function ContactPage() {
       {/* Navigation */}
       <header className="border-b border-blue-100 bg-white">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
-          <a href="/" className="text-2xl font-bold">
-            Prakritify<span className="text-[#397FB5]">.</span>
-          </a>
+          <a href="/" className="flex items-center">
+  <img
+    src="/images/logo.png"
+    alt="Prakritify"
+    className="h-10 w-auto object-contain"
+  />
+</a>
 
           <a href="/" className="text-sm font-semibold text-[#397FB5] hover:text-[#102B46]">
             ← Back to Home
@@ -195,10 +199,21 @@ export default function ContactPage() {
       </section>
 
       {/* Footer */}
-      <footer className="bg-[#102B46] px-6 py-8 text-center text-sm text-blue-100">
-        <p>© 2026 Prakritify. All rights reserved.</p>
-        <p className="mt-2">Wellness, rooted in nature.</p>
-      </footer>
+<footer className="bg-[#102B46] px-6 py-8 text-center text-sm text-blue-100">
+  <a
+    href="/"
+    className="mb-5 inline-flex rounded-lg bg-white px-4 py-2"
+  >
+    <img
+      src="/images/logo.png"
+      alt="Prakritify"
+      className="h-10 w-auto object-contain"
+    />
+  </a>
+
+  <p>© 2026 Prakritify. All rights reserved.</p>
+  <p className="mt-2">Wellness, rooted in nature.</p>
+</footer>
 
     </main>
   );

@@ -172,7 +172,6 @@ export default function Home() {
 
           <nav className="hidden items-center gap-6 text-sm font-medium lg:flex">
             <a href="/" className="hover:text-[#397FB5]">Home</a>
-            <a href="/doctors" className="hover:text-[#397FB5]">Doctors</a>
             <a href="/treatments" className="hover:text-[#397FB5]">Conditions</a>
             <a href="/blog" className="hover:text-[#397FB5]">Health Blog</a>
             <a href="/products" className="hover:text-[#397FB5]">Products</a>
@@ -180,12 +179,25 @@ export default function Home() {
             <a href="/contact" className="hover:text-[#397FB5]">Contact</a>
           </nav>
 
-          <a
-            href="/products"
-            className="rounded-full bg-[#102B46] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#397FB5]"
-          >
-            Shop Now
-          </a>
+          
+<div className="flex items-center gap-3">
+
+  <a
+    href="/about#experts"
+    className="whitespace-nowrap rounded-full border border-[#102B46] px-5 py-3 text-sm font-semibold text-[#102B46] transition hover:bg-[#EAF7FF]"
+  >
+    Connect to Our Experts
+  </a>
+
+  <a
+    href="/products"
+    className="whitespace-nowrap rounded-full bg-[#102B46] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#397FB5]"
+  >
+    Shop Now
+  </a>
+
+</div>
+
         </div>
 
         {/* Mobile Navigation */}

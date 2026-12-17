@@ -1,5 +1,6 @@
 
 import Image from "next/image";
+import ExpertProfiles from "./ExpertProfiles";
 
 const approaches = [
   {
@@ -73,9 +74,16 @@ export default function AboutPage() {
       {/* Navigation */}
       <header className="sticky top-0 z-40 border-b border-blue-100 bg-white/95 backdrop-blur">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
-          <a href="/" className="text-2xl font-bold tracking-tight">
-            Prakritify<span className="text-[#397FB5]">.</span>
-          </a>
+          <a href="/" className="flex items-center">
+  <Image
+    src="/images/logo.png"
+    alt="Prakritify"
+    width={190}
+    height={70}
+    priority
+    className="h-10 w-auto object-contain"
+  />
+</a>
 
           <a
             href="/"
@@ -236,6 +244,14 @@ export default function AboutPage() {
 
         </div>
       </section>
+
+
+
+{/* Integrative Team of Experts */}
+<ExpertProfiles />
+
+
+
 
       {/* Research and clinical experience */}
       <section className="mx-auto grid max-w-7xl items-center gap-12 px-6 py-20 md:py-28 lg:grid-cols-2">
@@ -437,9 +453,15 @@ export default function AboutPage() {
 
       {/* Footer */}
       <footer className="bg-[#102B46] px-6 py-10 text-center text-sm text-blue-100">
-        <a href="/" className="text-2xl font-bold text-white">
-          Prakritify<span className="text-[#79BCEB]">.</span>
-        </a>
+        <a href="/" className="inline-flex items-center">
+  <Image
+    src="/images/logo.png"
+    alt="Prakritify"
+    width={190}
+    height={70}
+    className="h-12 w-auto object-contain"
+  />
+</a>
 
         <p className="mt-4">
           Integrating science, traditional wisdom and lifestyle for better health.

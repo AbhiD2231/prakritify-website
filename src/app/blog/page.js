@@ -93,9 +93,13 @@ export default function BlogPage() {
       {/* Navigation */}
       <header className="border-b border-blue-100 bg-white">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
-          <a href="/" className="text-2xl font-bold">
-            Prakritify<span className="text-[#397FB5]">.</span>
-          </a>
+          <a href="/" className="flex items-center">
+  <img
+    src="/images/logo.png"
+    alt="Prakritify"
+    className="h-10 w-auto object-contain"
+  />
+</a>
 
           <a
             href="/"
